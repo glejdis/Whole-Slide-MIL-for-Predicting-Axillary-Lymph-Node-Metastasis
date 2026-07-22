@@ -61,7 +61,7 @@ class BackboneBuilder(nn.Module):
         if "googlenet" in backbone_name or "inception_v3" in backbone_name:  # These backbone has multiple output
             complete_backbone = None
         else:
-            complete_backbone = torchvision.models.__dict__[backbone_name](pretrained=True)
+            complete_backbone = torchvision.models.__dict__[backbone_name](weights="DEFAULT")
 
         if backbone_name.startswith("vgg"):
             assert backbone_name in ["vgg11", "vgg11_bn", "vgg13", "vgg13_bn", "vgg16", "vgg16_bn", "vgg19", "vgg19_bn"]
